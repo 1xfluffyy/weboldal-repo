@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR | Prémium Kávéautomata</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    
+    function vasarlas() {
+
+        // Adatok beolvasása a weboldalról
+        let italKod = document.getElementById("ital").value;
+        let meret = document.getElementById("meret").value;
+        let egyenleg = Number(document.getElementById("egyenleg").value);
+        let ar = 0;
+        let italNev = "";
+    
+        // Az ital alapárának meghatározása
+        switch (italKod) {
+            case "K1":
+                italNev = "Espresso";
+                ar = 450;
+                break;
+    
+            case "K2":
+                italNev = "Cappuccino";
+                ar = 650;
+                break;
+    
+            case "T1":
+                italNev = "Zöld tea";
+                ar = 400;
+                break;
+    
+            default:
+                document.getElementById("eredmeny").innerHTML =
+                    "Érvénytelen italkód!";
+        }
+    
+        if (ar > 0) {
+    
+            // Méret alapján a felár meghatározása
+            switch (meret) {
+                case "S":
+                case "kicsi":
+                    break;
+    
+                case "M":
+                case "kozepes":
+                    ar += 150;
+                    break;
+    
+                case "L":
+                case "nagy":
+                    ar += 300;
+                    break;
+    
+                default:
+                    console.log("Ismeretlen méret!");
+            }
+    
+            // Fizetés ellenőrzése
+            if (egyenleg >= ar) {
+                egyenleg -= ar;
+    
+                document.getElementById("eredmeny").innerHTML =
+                    "Választott ital: " + italNev + "<br>" +
+                    "Fizetendő összeg: " + ar + " Ft<br>" +
+                    "Sikeres fizetés!<br>" +
+                    "Megmaradt egyenleg: " + egyenleg + " Ft";
+    
+                // Egyenleg frissítése
+                document.getElementById("egyenleg").value = egyenleg;
+    
+            } else {
+                document.getElementById("eredmeny").innerHTML =
+                    "Fizetendő összeg: " + ar + " Ft<br>" +
+                    "Nincs elég egyenleged!<br>" +
+                    "Hiányzó összeg: " + (ar - egyenleg) + " Ft";
+            }
+        }
+    }
+    
+    </script>
+
+    <style>
+        
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e8ded2, #c9b29b);
+    color: #583b28;
+
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kávéautomata */
+
+.automata {
+    background-color: #fffaf4;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+
+    border: 1px solid #d7c6b5;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px #00000020;
+}
+
+/* Cím és leírás */
+
+h1 {
+    font-size: clamp(22px, 6vw, 32px);
+    text-align: center;
+    color: #583b28;
+    margin-top: 0;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+p {
+    text-align: center;
+    color: #92765f;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Mezők feliratai */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+/* Beviteli mezők */
+
+select,
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+
+    background-color: white;
+    color: #583b28;
+
+    border: 1px solid #d7c6b5;
+    border-radius: 8px;
+    outline: none;
+
+    transition: 0.2s;
+}
+
+select {
+    cursor: pointer;
+}
+
+select:focus,
+input:focus {
+    border-color: #927052;
+    box-shadow: 0 0 0 3px #92705220;
+}
+
+/* Vásárlás gomb */
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+
+    background-color: #795339;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #5e3d28;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Eredmény megjelenítése */
+
+#eredmeny:not(:empty) {
+    background-color: #eee5d9;
+    border-left: 4px solid #795339;
+    border-radius: 8px;
+
+    padding: 15px;
+    margin-top: 20px;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Extra elemek */
+
+.fejlec {
+    text-align: center;
+}
+
+.felirat {
+    font-size: 12px;
+    color: #92765f;
+}
+
+.vonal {
+    height: 1px;
+    background-color: #d7c6b5;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: #92765f;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 450px) {
+    .automata {
+        padding: 20px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="hatter-feny feny1"></div>
+    <div class="hatter-feny feny2"></div>
+
+    <div class="automata">
+
+        <div class="fejlec">
+            <span class="felirat">A KÁVÉ CSODÁI</span>
+            <h1>NOIR.</h1>
+            <p>PRÉMIUM KÁVÉAUTOMATA</p>
+        </div>
+
+        <div class="vonal"></div>
+
+        <label for="ital">01 — Válaszd ki az italod</label>
+        <select id="ital">
+            <option value="K1">Espresso — 450 Ft</option>
+            <option value="K2">Cappuccino — 650 Ft</option>
+            <option value="T1">Zöld tea — 400 Ft</option>
+        </select>
+
+        <label for="meret">02 — Válaszd ki a méretet</label>
+        <select id="meret">
+            <option value="S">S — Kicsi (+0 Ft)</option>
+            <option value="M">M — Közepes (+150 Ft)</option>
+            <option value="L">L — Nagy (+300 Ft)</option>
+        </select>
+
+        <label for="egyenleg">03 — Egyenleged (Ft)</label>
+        <input type="number" id="egyenleg"
+               placeholder="Add meg az egyenleged"
+               value="1000" min="0">
+
+        <button onclick="vasarlas()">
+            ITAL ELKÉSZÍTÉSE →
+        </button>
+
+        <div id="eredmeny"></div>
+
+        <div class="vonal"></div>
+
+        <footer>
+            EST. 2026 • GONDOSAN TERVEZVE
+        </footer>
+
+    </div>
+
+</body>
+</html>

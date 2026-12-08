@@ -1,0 +1,23 @@
+let italKod = "K2";
+
+// 1. Add meg a vizsgált változót a zárójelben:
+switch (_________) {
+  case "K1":
+    // 2. Írd ki a konzolra az Espresso nevét és árát:
+    _________("Espresso - 450 Ft");
+    // Zárd le az ágat, hogy ne fusson tovább:
+    _________;
+
+  // 3. Készítsd el a "K2" (Cappuccino - 650 Ft) és a "T1" (Zöld tea - 400 Ft) ágakat:
+  case "K2":
+    console.log("Cappuccino - 650 Ft");
+    break;
+
+  _________ "T1":
+    console.log("Zöld tea - 400 Ft");
+    break;
+
+  // 4. Ha egyik fenti kód sem egyezik, ez az ág fusson le:
+  _________:
+    console.log("Érvénytelen italkód!");
+}
